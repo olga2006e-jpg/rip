@@ -160,7 +160,7 @@ class maintenanceService:
             ext = video.filename.rsplit(".", 1)[-1] if "." in video.filename else "mp4"
             video_name = minio_service.upload(data, ext, prefix="maintenance-vid")
 
-        maintenance = maintenance(
+        new_maintenance = maintenance(
             title=title,
             description="",
             status="draft",
@@ -172,10 +172,10 @@ class maintenanceService:
             likes=0,
             created_at=datetime.utcnow(),
         )
-        db.add(maintenance)
+        db.add(new_maintenance)
         await db.commit()
-        await db.refresh(maintenance)
-        return self._to_dto(maintenance, user)
+        await db.refresh(new_maintenance)
+        return self._to_dto(new_maintenance, user)
 
     # ============== PUT публикация ==============
     async def publish(
